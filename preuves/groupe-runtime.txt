@@ -1,0 +1,11 @@
+test_codec (__main__.RuntimeTests.test_codec) ... ok
+test_copy_fields (__main__.RuntimeTests.test_copy_fields) ... ok
+test_group_savepoint (__main__.RuntimeTests.test_group_savepoint) ... Executing <Task pending name='Task-10' coro=<RuntimeTests.test_group_savepoint() running at <stdin>:64> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.12/asyncio/futures.py:389, Task.task_wakeup()] created at /usr/local/lib/python3.12/asyncio/base_events.py:448> cb=[_run_until_complete_cb() at /usr/local/lib/python3.12/asyncio/base_events.py:181] created at /usr/local/lib/python3.12/asyncio/runners.py:100> took 0.387 seconds
+ok
+test_independent_destinations (__main__.RuntimeTests.test_independent_destinations) ... ok
+test_manifest_etag_mismatch (__main__.RuntimeTests.test_manifest_etag_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.446s
+
+OK

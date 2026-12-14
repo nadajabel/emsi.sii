@@ -1,0 +1,20 @@
+{
+  "tool": "hk2026_generator load",
+  "url": "http://127.0.0.1:29443/ingest/batch",
+  "target_events_per_second": 15000,
+  "achieved_events_per_second": 13615.6,
+  "batch_size": 500,
+  "batches_sent": 1800,
+  "duration_seconds": 60.042,
+  "status_counts": {
+    "202": 1635,
+    "422": 165
+  },
+  "client_latency_ms": {
+    "p50": 399.98,
+    "p95": 1527.41,
+    "p99": 1928.8,
+    "max": 2469.65
+  },
+  "note": "Latence client = réseau local + API. Le jury compare à hk_ingestion_seconds côté serveur."
+}

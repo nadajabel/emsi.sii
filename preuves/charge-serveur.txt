@@ -1,0 +1,37 @@
+hk_ingestion_seconds_bucket{le="0.005"} 0.0
+hk_ingestion_seconds_bucket{le="0.01"} 0.0
+hk_ingestion_seconds_bucket{le="0.02"} 0.0
+hk_ingestion_seconds_bucket{le="0.03"} 0.0
+hk_ingestion_seconds_bucket{le="0.05"} 0.0
+hk_ingestion_seconds_bucket{le="0.075"} 2.0
+hk_ingestion_seconds_bucket{le="0.1"} 8.0
+hk_ingestion_seconds_bucket{le="0.15"} 16.0
+hk_ingestion_seconds_bucket{le="0.25"} 31.0
+hk_ingestion_seconds_bucket{le="0.5"} 53.0
+hk_ingestion_seconds_bucket{le="1.0"} 440.0
+hk_ingestion_seconds_bucket{le="2.5"} 1784.0
+hk_ingestion_seconds_bucket{le="+Inf"} 1800.0
+hk_ingestion_seconds_count 1800.0
+hk_http_requests_total{code="500",method="POST",route="/ingest/batch"} 0.0
+hk_http_requests_total{code="202",method="POST",route="/ingest/batch"} 1800.0
+select count(*) as lots, sum(event_count) as attendus, (select count(*) from events join custody using(batch_id) where custody.received_at >= '2026-12-14 17:46:06+00') as en_base, count(*) filter(where not storage ?& array['n1','n2','n3']) as en_attente from custody where custody.received_at >= '2026-12-14 17:46:06+00'
+ lots | attendus | en_base | en_attente 
+------+----------+---------+------------
+ 1800 |   900000 |  900000 |        406
+(1 row)
+
+
+select count(*) as lots, sum(event_count) as attendus, count(*) filter(where not storage ?& array['n1','n2','n3']) as en_attente,now() from custody where custody.received_at >= '2026-12-14 17:46:06+00'
+ lots | attendus | en_attente |              now              
+------+----------+------------+-------------------------------
+ 1800 |   900000 |        129 | 2026-12-14 17:48:41.476088+00
+(1 row)
+
+
+select count(*) as lots, sum(event_count) as attendus, count(*) filter(where not storage ?& array['n1','n2','n3']) as en_attente,now() from custody where custody.received_at >= '2026-12-14 17:46:06+00'
+ lots | attendus | en_attente |              now              
+------+----------+------------+-------------------------------
+ 1800 |   900000 |          0 | 2026-12-14 17:49:12.753025+00
+(1 row)
+
+

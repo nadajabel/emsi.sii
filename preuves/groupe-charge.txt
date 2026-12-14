@@ -1,0 +1,27 @@
+{
+  "tool": "hk2026_generator load",
+  "url": "http://127.0.0.1:29443/ingest/batch",
+  "target_events_per_second": 15000,
+  "achieved_events_per_second": 13615.6,
+  "batch_size": 500,
+  "batches_sent": 1800,
+  "duration_seconds": 60.042,
+  "status_counts": {
+    "202": 1635,
+    "422": 165
+  },
+  "client_latency_ms": {
+    "p50": 399.98,
+    "p95": 1527.41,
+    "p99": 1928.8,
+    "max": 2469.65
+  },
+  "note": "Latence client = réseau local + API. Le jury compare à hk_ingestion_seconds côté serveur."
+}
+Histogramme serveur, effectifs cumulés du tir {'0.005': 0, '0.01': 0, '0.02': 0, '0.03': 2, '0.05': 168, '0.075': 260, '0.1': 345, '0.15': 489, '0.25': 656, '0.5': 1001, '1.0': 1436, '2.5': 1635, '+Inf': 1635}
+Copies incomplètes (lots) 0
+Lots | événements attendus | en base | lots incohérents 1635|817500|817500|0
+n1 copies | p99 (s) | max (s) | >= 5 s 1635|3.359|3.606|0
+n2 copies | p99 (s) | max (s) | >= 5 s 1635|3.299|3.503|0
+n3 copies | p99 (s) | max (s) | >= 5 s 1635|3.299|3.481|0
+Complet False p99 <= 50 ms False débit atteint False réplication < 5 s False

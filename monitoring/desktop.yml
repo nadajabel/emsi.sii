@@ -1,0 +1,13 @@
+services:
+  cadvisor:
+    command:
+      - --containerd-namespace=moby
+      - --docker=unix:///nonexistent.sock
+      - --docker_only=true
+      - --housekeeping_interval=5s
+      - --store_container_labels=false
+      - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,hk2026.role
+      - --disable_metrics=percpu,sched,tcp,udp,hugetlb,referenced_memory,cpu_topology,resctrl,advtcp,memory_numa,process
+  prometheus:
+    volumes:
+      - ./tmp/prom-desktop.yml:/etc/prometheus/prometheus.yml:ro

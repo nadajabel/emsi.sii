@@ -1,0 +1,31 @@
+== Épreuve C : pirate silencieux
+OK  3 lots acceptés
+    objet N1 modifié (1 octet) + manifeste N1 falsifié ; sha trouvé = 2a36b0e8c118061c
+OK  incident détecté en 9.6 s (< 15 s)
+    réparé 10.0 s après l'altération ; 1|n1|ad68b46dbf2dc15f|2a36b0e8c118061c|restored|00:00:00.029956
+OK  objet N1 identique octet pour octet à N2, SHA-256 = custody : True True
+OK  audit : integrity_incident:failed, restore:success
+OK  custody.integrity_status = restored
+OK  objet N1 supprimé : détecté et recopié depuis N2 en 6.5 s
+    sum(hk_integrity_incidents_total) = 1
+    sum(hk_restorations_total) = 1
+    hk_chain_valid{chain="custody"} = 1
+    hk_chain_valid{chain="audit"} = 1
+    time() - hk_integrity_last_verification_timestamp = 2.2546188831329346
+    rate(hk_integrity_objects_verified_total[30s]) = 0.3165107142857143
+OK  chaînes de garde et d'audit recalculées : intactes
+OK  dernière vérification il y a moins de 15 s
+OK  POST /integrity/verify : sans jeton 401, avec jeton 200 {'at': '2026-12-14T17:38:13.151464Z', 'duration_seconds': 0.016, 'objects_checked_version': 3, 'objects_reread_sha256': 3, 'corrupt_found': 0, 'restored': 0, 'custody_chain_valid': True, 'audit_chain_valid': True}
+
+== Épreuve F : perte d'une archive
+OK  N2 arrêté : hk_storage_healthy{n2}=0 vu dans Prometheus en 3.9 s (< 30 s)
+    /health pendant la panne : degraded {'hot': 'healthy', 'n1': 'healthy', 'n2': 'unhealthy', 'n3': 'healthy'}
+    pendant la panne : n2 en attente = 1383, retard n2 = 39.087149
+OK  ingestion pendant la panne : 1707 lots, 1707 x 202, 0 x 5xx
+KO  N2 relancé : tous les objets manquants recopiés en 173 s (< 2 min)
+OK  20 derniers objets relus dans N2 : SHA-256 = custody (0 écart)
+OK  nombre d'objets N1/N2/N3 : {'n1': 7020, 'n2': 7020, 'n3': 7020}
+    après rattrapage : en attente n2 = 0, écritures n2 échouées = 1250
+
+RÉSULTAT : 13/14 OK — échecs :
+  - N2 relancé : tous les objets manquants recopiés en 173 s (< 2 min)

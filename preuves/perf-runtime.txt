@@ -1,0 +1,9 @@
+test_codec (__main__.RuntimeTests.test_codec) ... ok
+test_copy_fields (__main__.RuntimeTests.test_copy_fields) ... ok
+test_independent_destinations (__main__.RuntimeTests.test_independent_destinations) ... ok
+test_manifest_etag_mismatch (__main__.RuntimeTests.test_manifest_etag_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK

@@ -1,0 +1,35 @@
+25500 8.0 healthy 0.0515 429
+25020 8.0 healthy 0.0643 429
+26040 8.0 healthy 0.0284 429
+26040 8.0 healthy 0.0294 429
+25040 8.0 healthy 0.0386 429
+25540 8.0 healthy 0.0338 429
+25040 8.0 healthy 0.1046 429
+25520 8.0 healthy 0.1326 429
+23520 8.0 healthy 0.0969 429
+24040 8.0 healthy 0.1138 429
+24020 8.0 healthy 0.3326 429
+32020 8.0 healthy 0.0168 429
+30540 8.0 healthy 0.1481 429
+29520 8.0 healthy 0.3595 429
+26020 8.0 healthy 0.1212 429
+{
+  "tool": "hk2026_generator load",
+  "url": "http://127.0.0.1:19443/ingest/batch",
+  "target_events_per_second": 25000,
+  "achieved_events_per_second": 24324.7,
+  "batch_size": 500,
+  "batches_sent": 500,
+  "duration_seconds": 10.278,
+  "status_counts": {
+    "202": 500
+  },
+  "client_latency_ms": {
+    "p50": 481.07,
+    "p95": 906.53,
+    "p99": 1156.12,
+    "max": 1238.15
+  },
+  "note": "Latence client = réseau local + API. Le jury compare à hk_ingestion_seconds côté serveur."
+}
+29040 8.0 healthy 0.0424 429

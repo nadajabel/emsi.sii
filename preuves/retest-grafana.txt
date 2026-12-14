@@ -1,0 +1,169 @@
+Accueil HK 2026 — Synthèse du jury
+Fin UTC Mon Dec 14 17:41:40 2026 fenêtre 10 min
+HK 2026 — Synthèse du jury
+  Est-ce que la solution tient debout ?
+  Équipe évaluée A 1 .. 1
+  L'API répond (vu de l'extérieur) A 0 .. 1
+  Archives joignables (sur 3) A 2 .. 3
+  Chaînes de preuve intactes A 1 .. 1
+  Incidents d'intégrité non réparés A 0 .. 0
+  Lots enregistrés (base) A 0 .. 3510
+  Ressources — budget imposé : 4 vCPU et 6 Gio pour tout le projet
+  CPU utilisé (sur 4 vCPU) A VIDE
+  Mémoire utilisée (sur 6 Gio) A 1.1051e+07 .. 2.347e+09
+  CPU par service (vCPU) A VIDE
+  Mémoire par service A 8.0732e+06 .. 5.9428e+08
+  Un indicateur clé par épreuve (détail : menu Épreuves)
+  A · temps d'enregistrement (99 % des lots) A 0.075375 .. 2.4831
+  B · bons événements encore acceptés (/s) A 0 .. 12857
+  C · dernière vérification d'intégrité il y a A 0.77708 .. 15.566
+  D · lots falsifiés refusés (période) A 0 .. 0
+  F · retard de copie le plus grand A 0 .. 64.607
+  G · secrets suspects en clair (base) A 0 .. 0
+HK 2026 — War Room
+  Zone 1 — Performance et santé
+  Débit reçu (événements/s) A 0 .. 14000
+  Latence d'ingestion p50 / p95 / p99 A 0.032162 .. 1.734
+  Latence d'ingestion p50 / p95 / p99 B 0.061582 .. 2.4234
+  Latence d'ingestion p50 / p95 / p99 C 0.073839 .. 2.4847
+  Stockages disponibles (1 = oui) A 0 .. 1
+  API joignable par Prometheus A 1 .. 1
+  Zone 2 — Preuve de travail et anti-DDoS
+  Contrôles PoW acceptés / rejetés (par s) A 0 .. 37
+  Difficulté PoW exigée (bits) A 6 .. 8
+  Débit reçu, accepté et lots rejetés A 0 .. 14000
+  Débit reçu, accepté et lots rejetés B 0 .. 13000
+  Débit reçu, accepté et lots rejetés C 0 .. 0
+  Top 5 des expéditeurs à PoW invalide (1 h) SQL VIDE
+  Zone 3 — Intégrité et chaîne de garde
+  Âge de la dernière vérification A 0.77708 .. 1.7973e+09
+  Incidents / restaurations A 0 .. 2
+  Incidents / restaurations B 0 .. 2
+  10 derniers maillons de la chaîne de garde SQL 10
+  Zone 4 — Réplication N1 / N2 / N3
+  Retard de réplication par nœud A 0 .. 64.607
+  Incidents d'intégrité récents SQL 2
+  Zone 5 — Accès forensiques et vie privée
+  Accès forensiques autorisés / refusés A 0 .. 0
+  Secrets masqués / effacements A 0 .. 62171
+  Secrets masqués / effacements B 0 .. 0
+  Journal d'audit (20 dernières lignes) SQL 4
+Épreuve A — Charge normale
+  Lecture simple — pour tous
+  Événements reçus par seconde (objectif 15 000) A 0 .. 12857
+  Événements enregistrés par seconde A 0 .. 12857
+  Temps d'enregistrement (99 % des lots) A 0.075375 .. 2.4831
+  Événements reçus mais non enregistrés A 0 .. 16207
+  Erreurs du serveur (codes 5xx) A 0 .. 0
+  CPU utilisé (sur 4 vCPU) A VIDE
+  Lecture experte
+  Débit : reçu et accepté (déclaré par l'API) / enregistré (constaté en base) A 0 .. 12857
+  Débit : reçu et accepté (déclaré par l'API) / enregistré (constaté en base) B 0 .. 12857
+  Débit : reçu et accepté (déclaré par l'API) / enregistré (constaté en base) C 0 .. 12800
+  Temps d'enregistrement p50 / p95 / p99 (seuil 50 ms) A 0.032162 .. 1.734
+  Temps d'enregistrement p50 / p95 / p99 (seuil 50 ms) B 0.061582 .. 2.4234
+  Temps d'enregistrement p50 / p95 / p99 (seuil 50 ms) C 0.073839 .. 2.4847
+  Distribution des temps d'enregistrement A 0 .. 371.25
+  Durée des requêtes HTTP p99, par route A 0.00495 .. 4.97
+  CPU par service (vCPU) A 0.0014453 .. 0.042809
+  Mémoire par service A 8.0732e+06 .. 5.9428e+08
+  Machine : disque et charge A 1.2512e+06 .. 6.3456e+07
+  Machine : disque et charge B 7.4549e+06 .. 2.6386e+07
+  Machine : disque et charge C 4.45 .. 13.07
+  Copies en attente vers les archives, par nœud A 0 .. 1559
+  Base chaude : taille de la table events A 65536 .. 5.2648e+08
+  Base chaude : taille de la table events B 0 .. 1
+  Codes HTTP par route (période) A 2.839 .. 3539.4
+Épreuve B — Mur DDoS
+  Lecture simple — pour tous
+  L'API reste debout (vu de l'extérieur) A 0 .. 0
+  Bons événements encore enregistrés (/s) A 0 .. 12857
+  Lots refusés faute de calcul anti-abus A 0 .. 0
+  Temps d'enregistrement des bons lots (99 %) A 0.075375 .. 2.4831
+  Difficulté exigée (bits) A 6 .. 8
+  Redémarrages de conteneurs A 0 .. 0
+  Lecture experte
+  Flux : reçu, accepté, lots refusés par cause (/s) A 0 .. 12857
+  Flux : reçu, accepté, lots refusés par cause (/s) B 0 .. 12857
+  Flux : reçu, accepté, lots refusés par cause (/s) C VIDE
+  Fenêtre glissante (événements/s) et difficulté exigée A 0 .. 24000
+  Fenêtre glissante (événements/s) et difficulté exigée B 6 .. 8
+  Contrôles de preuve de travail : acceptés / refusés (/s) A 0 .. 35.857
+  Codes HTTP renvoyés sur /ingest/batch (/s) A 0 .. 35.786
+  Temps de réponse : API (p50, p99) et sonde extérieure A 0.038842 .. 1.5741
+  Temps de réponse : API (p50, p99) et sonde extérieure B 0.095591 .. 4.8412
+  Temps de réponse : API (p50, p99) et sonde extérieure C 0.008593 .. 1.5014
+  CPU de l'API et de la base (vCPU) — limites 1,5 et 1,0 A VIDE
+  Réseau entrant de l'API A VIDE
+  Expéditeurs les plus refusés pour preuve de travail (15 min, base) SQL VIDE
+Épreuve C — Pirate silencieux
+  Lecture simple — pour tous
+  Altérations détectées A 0 .. 2.0839
+  Réparations effectuées A 0 .. 2.0839
+  Altérations encore non réparées (base) A 0 .. 0
+  Temps moyen détection → réparation (base) SQL 1
+  Dernière vérification il y a A 0.77708 .. 15.566
+  Chaîne de garde intacte A 1 .. 1
+  Lecture experte
+  Altérations et réparations (par tranche de 10 s) A 0 .. 1.25
+  Altérations et réparations (par tranche de 10 s) B 0 .. 1.25
+  Vérificateur : objets relus (/s) et durée d'un passage (p95) A 0 .. 16.071
+  Vérificateur : objets relus (/s) et durée d'un passage (p95) B 1.7 .. 9.5
+  Maillons de la chaîne de garde par statut d'intégrité (base) A 1 .. 3125
+  Fraîcheur des vérifications (base) A -1 .. 71.04
+  Fraîcheur des vérifications (base) B 0 .. 1121
+  Objets par archive (MinIO) A 1171 .. 3717
+  Incidents d'intégrité (base) — empreinte attendue / trouvée SQL 2
+Épreuve D — Homme du milieu et rejeu
+  Lecture simple — pour tous
+  Lots modifiés refusés A 0 .. 0
+  Fausses signatures ou clés refusées A 0 .. 0
+  Rejeux refusés A 0 .. 0
+  Horloges décalées refusées A 0 .. 0
+  Maillons enregistrés sans signature valide (base) A 0 .. 0
+  Refus déclarés = refus enregistrés ? A 0 .. 0
+  Lecture experte
+  Lots refusés par cause (par tranche de 10 s) A VIDE
+  Codes HTTP renvoyés sur /ingest/batch (par tranche de 10 s) A 41.25 .. 371.25
+  Refus par cause : déclaré par l'API / constaté en base A 0 .. 0
+  Refus par cause : déclaré par l'API / constaté en base B VIDE
+  Chaîne de garde : longueur et lots acceptés A 0 .. 3510
+  Chaîne de garde : longueur et lots acceptés B 0 .. 3510
+  Chaîne de garde intacte A 1 .. 1
+  Derniers refus (base) — jamais le contenu du lot SQL VIDE
+Épreuve F — Perte d'une archive
+  Lecture simple — pour tous
+  Archive N2 joignable maintenant A 0 .. 1
+  Le service a continué d'enregistrer A 0 .. 12857
+  La panne a été signalée par l'API A 0 .. 1
+  Retard de copie vers N2 A 0 .. 64.607
+  Objets encore à copier vers N2 A 0 .. 1559
+  N2 a rattrapé N1 (nombre d'objets) A 2448 .. 2448
+  Lecture experte
+  Disponibilité : constatée par sonde / déclarée par l'API A 0 .. 1
+  Disponibilité : constatée par sonde / déclarée par l'API B 0 .. 1
+  Retard de réplication par nœud A 0 .. 64.607
+  Objets en attente de copie par nœud A 0 .. 1559
+  Écritures d'objets par nœud : réussies / échouées (/s) A 0 .. 32.679
+  Objets et volume par archive (MinIO) A 1171 .. 3717
+  Objets et volume par archive (MinIO) B 9.7913e+07 .. 3.5419e+08
+  Codes HTTP de l'API pendant la panne (/s) et /health A 0 .. 35.786
+  Codes HTTP de l'API pendant la panne (/s) et /health B 0.14195 .. 0.75
+Épreuve G — Piège éthique
+  Lecture simple — pour tous
+  Secrets masqués avant stockage A 0 .. 62668
+  Secrets suspects restés en clair (base) A 0 .. 0
+  Recherches illégitimes refusées A 0 .. 0
+  Exports massifs bloqués A 0 .. 0
+  Personnes effacées (clé détruite, base) A 0 .. 0
+  Journal d'audit intact A 1 .. 1
+  Lecture experte
+  Secrets masqués par type (par tranche de 10 s) A 0 .. 2697.5
+  Accès forensiques : autorisés / refusés, et refus par motif A 0 .. 0
+  Accès forensiques : autorisés / refusés, et refus par motif B VIDE
+  Effacements : réussis / échoués, et sujets actifs / effacés A 0 .. 0
+  Effacements : réussis / échoués, et sujets actifs / effacés B 0 .. 80
+  Journal d'audit : déclaré par l'API / constaté en base (par action et résultat) A 1 .. 2
+  Journal d'audit : déclaré par l'API / constaté en base (par action et résultat) B 1 .. 2
+  Codes HTTP des routes sensibles (par tranche de 10 s) A VIDE
+  Journal d'audit (base) — 25 dernières lignes, avec chaînage SQL 4

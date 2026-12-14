@@ -1,0 +1,15 @@
+== Partie 2 : les 7 contrôles
+OK  202 (attendu 202)  lot valide
+OK  409 (attendu 409)  rejeu du même lot
+OK  422 (attendu 422)  structure : 0 événement
+OK  429 (attendu 429)  PoW insuffisante
+OK  422 (attendu 422)  lot modifié (hash)
+OK  429 (attendu 429)  cumul PoW + hash -> PoW d'abord
+OK  403 (attendu 403)  autre clé, bien signé
+OK  422 (attendu 422)  horloge +5 min
+OK  422 (attendu 422)  horloge -5 min
+OK  403 (attendu 403)  corpus 04-invalid-signature-batch.json
+OK  429 (attendu 429)  corpus 07-insufficient-pow-batch.json
+OK  422 (attendu 422)  corpus 08-clock-skew-future.json
+OK  refus sans trace : nouvelles lignes {'custody': 1, 'events': 20, 'rejections': 11} (attendu custody=1, events=20, rejections=11)
+OK  MinIO : seul le lot accepté est archivé (objet + manifeste) {'n1': 7020, 'n2': 7020, 'n3': 7020} -> {'n1': 7022, 'n2': 7022, 'n3': 7022}

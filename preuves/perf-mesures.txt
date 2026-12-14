@@ -1,0 +1,22 @@
+UTC 2026-12-14 18:35:59+00:00 2026-12-14 18:37:06+00:00
+hk_replication_lag_seconds n1 0.03316469600031269 2.846497
+hk_replication_lag_seconds n2 0.0364004319999367 2.47089
+hk_replication_lag_seconds n3 0.036434105999433086 2.846497
+hk_replication_pending_objects n1 0.0 79.0
+hk_replication_pending_objects n2 0.0 64.0
+hk_replication_pending_objects n3 0.0 84.0
+time() - (hk_integrity_last_verification_timestamp > 0)  0.9272174835205078 10.927217483520508
+hk_chain_valid audit 1.0 1.0
+hk_chain_valid custody 1.0 1.0
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) api 0.06042578182352073 1.0902693912793218
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) blackbox 0.0071331981874552895 0.009074743709226448
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) cadvisor 0.0058933943754087585 0.008844408427876824
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) cold-n2 0.13667398901647526 0.23344338167232354
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) cold-n3 0.0336468949044586 0.24077824497257772
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) grafana 0.0031858562979741284 0.012990246032901397
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) hot 0.14847692136581023 0.5741840415774989
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) node-exporter 0.0006101426307448498 0.0012905021173623727
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) postgres-exporter 0.0031840788476118257 0.00661997503121098
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) prometheus 0.007000000000000034 0.008441573175343503
+sum by(service)(rate(container_cpu_usage_seconds_total{service!="",container_label_com_docker_compose_project="hk2026-perf1412"}[10s])) warm-n1 0.14294406512605054 0.248942653747281
+sum(rate(hk_logs_accepted_total[30s]))  0.0 15732.142857142857

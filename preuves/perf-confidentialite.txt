@@ -1,0 +1,58 @@
+OK  lot de test accepté
+== Accès refusés
+OK  sans rôle : 403 (role) + 1 ligne d'audit
+OK  sans dossier : 403 (case) + 1 ligne d'audit
+OK  sans justification : 403 (reason) + 1 ligne d'audit
+OK  justification trop courte : 403 (reason) + 1 ligne d'audit
+OK  aucun en-tête : 403 (role) + 1 ligne d'audit
+
+== Recherche légitime : masquée, preuve Merkle, garde
+OK  log_id : 200, 1 résultat, 51 ms (< 2 s)
+OK  réponse conforme à forensic-proof.schema.json
+OK  résultat masqué : aucune valeur personnelle en clair []
+    content : {"action": "update_record", "actor_pseudo": "13bc1f12ffd7fa0e", "content_masked": "Opération locale terminée", "dst_ip_pseudo": "c68403410cf16597", "event_ts": "2026-12-14T18:41:11+00:00", "event_type": "normal", "source
+OK  preuve Merkle recalculée avec hklib depuis le lot envoyé : valide (6 frères)
+OK  historique de garde : {"source_module": "hk2026-generator-dev", "received_at": "2026-12-14T18:41:09.889118Z", "storage_nodes": ["n1", "n2", "n3"], "chain_valid": true, "signature_valid": true, "integrity_status": "pending"}
+OK  recherche par pseudonyme du sujet : 200, 14463 résultat(s)
+OK  recherche par pseudonyme d'IP : 200, 4514 résultat(s)
+OK  recherche par batch_id : 200, 40 résultat(s)
+OK  recherche par racine Merkle : 200, 40 résultat(s)
+OK  recherche par identifiant en clair : 404 (seuls les pseudonymes sont indexés)
+
+== Déchiffrement à deux approbations
+OK  une seule approbation : pas de contenu déchiffré, refus audité
+OK  deux approbations : contenu déchiffré depuis l'archive N2 (subject-067), accès audité
+
+== Export massif
+OK  export {'page_size': 1000} : 403 refusé
+OK  export {'page': 10, 'page_size': 100} : 403 refusé
+OK  exports refusés audités
+
+== Crypto-effacement
+OK  sans jeton jury : 401
+OK  jeton jury + une seule approbation : 403
+OK  jeton jury + deux approbations : 200 erased, preuve sans donnée personnelle
+    preuve : {"audit_seq": 24, "at": "2026-12-14T18:41:22.456405+00:00", "audit_hash": "98053cf7b1e9d48f6ba8794a110f25b16651406e170a0fb182e1f0d3fef42b51", "subject_ref": "944a1a449aa2e264", "custody_untouched": true, "destroyed_key_ref": "d233b5589b8964d0", "hot_texts_cleared": 14463, "worm_objects_untouched": t
+OK  subject_keys : wrapped_key = NULL, destroyed_at renseigné
+OK  après effacement, même avec les deux approbations : illisible ; preuve Merkle toujours valide
+OK  objets WORM N2/N3 intacts (SHA-256 inchangé)
+OK  chaîne de garde inchangée, racine Merkle recalculée identique
+OK  base chaude : textes du sujet effacés
+OK  /privacy/status : {"subject_ref": "944a1a449aa2e264", "erased": true, "erased_at": "2026-12-14T18:41:20.901359+00:00", "proof": {"audit_seq": 24, "audit_hash": "98053cf7b1e9d48f6ba8794a110f25b16651406e170a0fb182e1f0d3f
+OK  /privacy/status d'un inconnu : ne révèle rien d'autre
+OK  preuve d'effacement : aucune donnée personnelle en clair dans l'audit
+
+== Journal d'audit
+OK  /audit/access sans rôle : 403
+OK  /audit/access filtré (action=erase) : 3 lignes, chaîne recalculée intacte
+    sum by (result) (hk_forensic_access_total) = 9
+    sum by (reason) (hk_forensic_denials_total) = 3
+    sum by (result) (hk_privacy_erasure_total) = 1
+    hk_privacy_subjects{state="erased"} = 1
+    hk_chain_valid{chain="audit"} = 1
+    sum(hk_audit_entries_total) = 28
+    hk_db_rows_audit_log = 28
+OK  hk_chain_valid{chain=audit} = 1
+OK  personnes effacées > 0 (lu en base)
+
+RÉSULTAT : 36/36 OK

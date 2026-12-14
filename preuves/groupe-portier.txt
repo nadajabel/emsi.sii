@@ -1,0 +1,48 @@
+== Partie 2 : les 7 contrôles
+OK  202 (attendu 202)  lot valide
+OK  409 (attendu 409)  rejeu du même lot
+OK  422 (attendu 422)  structure : 0 événement
+OK  429 (attendu 429)  PoW insuffisante
+OK  422 (attendu 422)  lot modifié (hash)
+OK  429 (attendu 429)  cumul PoW + hash -> PoW d'abord
+OK  403 (attendu 403)  autre clé, bien signé
+OK  422 (attendu 422)  horloge +5 min
+OK  422 (attendu 422)  horloge -5 min
+OK  403 (attendu 403)  corpus 04-invalid-signature-batch.json
+OK  429 (attendu 429)  corpus 07-insufficient-pow-batch.json
+OK  422 (attendu 422)  corpus 08-clock-skew-future.json
+OK  refus sans trace : nouvelles lignes {'custody': 1, 'events': 20, 'rejections': 11} (attendu custody=1, events=20, rejections=11)
+OK  MinIO : seul le lot accepté est archivé (objet + manifeste) {'n1': 0, 'n2': 0, 'n3': 0} -> {'n1': 2, 'n2': 2, 'n3': 2}
+
+== Partie 3 : nettoyer, ranger, prouver
+OK  03-secret-leak (re-daté) et nos variantes de secrets acceptés
+OK  1 ligne custody + ses events + objet N1/N2/N3 pour chaque lot, en 0.58 s (< 5 s)
+OK  objets et manifestes présents, relus dans MinIO : {'n1': True, 'n2': True, 'n3': True}
+OK  base (events, custody, rejections, subject_keys) : aucune des 141 valeurs en clair 
+OK  N1, N2, N3 (toutes versions) : aucune valeur en clair []
+OK  docker compose logs : aucune valeur en clair []
+    exemple content_masked : {"user": "bob", "password": [REDACTED:password]} (de [subject_id:2c7917540f3667c6] sur [src_ip:18784721ea1a5ae9]) || PASSWORD : [REDACTED:password] (de [subject_id:978b5ab9bfd7020b] sur [src_ip:c3d9477ec2de7345]) || pwd=[REDACTED:password] (de [subject_id:e2b1bbbc59491b05] sur [src_ip:c929099d48e6fc
+OK  hk_secret_redactions_total = 21
+OK  subject_keys : 30 clés (≥ 30 sujets) : 30 chiffrées (60 octets = nonce + DEK + tag), 0 détruites (effacement)
+OK  racine Merkle et current_hash recalculés = les nôtres (55e5c1c3)
+OK  racine Merkle et current_hash recalculés = les nôtres (a5c5d093)
+OK  racine Merkle et current_hash recalculés = les nôtres (843f30c4)
+OK  manifeste N2 : feuilles = hklib.merkle_leaves, SHA-256 objet = custody
+OK  100 lots en parallèle : 100 x 202
+OK  chaîne de garde : 103 maillons, parcours linéaire depuis la genèse = 103, aucune branche
+    n2 | suppression de la version : refusé (InvalidRequest) | écrasement : nouvelle version créée | version d origine intacte : True
+    n3 | suppression de la version : refusé (InvalidRequest) | écrasement : nouvelle version créée | version d origine intacte : True
+OK  N2/N3 : suppression refusée ; un écrasement ne crée qu'une nouvelle version, l'original reste intact
+    {"healthy": true, "object_count": 206, "version_count": 206, "size_bytes": 900319, "replication_lag_seconds": 0.35, "pending_objects": 0, "last_sync_at": "2026-12-14T18:42:56.947147Z", "object_lock_mode": "COMPLIANCE", "retention_until": "2027-12-14T18:42:58.222000Z"}
+OK  /storage/status : conforme au schéma
+    max(hk_replication_lag_seconds) = 0.5575205120003375
+    sum(hk_replication_pending_objects) = 0
+    sum(hk_replication_writes_total{result="ok"}) = 309
+    sum(hk_replication_writes_total{result="failed"}) = 0
+    min(hk_storage_healthy) = 1
+    max_over_time(hk_db_secret_scan_suspects[5m]) = 0
+    hk_db_secret_scan_sampled = 1040
+OK  tableau G : secrets suspects restés en clair = 0
+OK  réplication : retard < 5 s, aucun objet en attente
+
+RÉSULTAT : 32/32 OK
